@@ -71,9 +71,9 @@ keymap.set("n", "<leader>w", ":CopilotChatToggle<CR>")
 -- Git
 keymap.set("n", "<leader>gb", ":Git<Space>blame<CR>")
 keymap.set("n", "<leader>gg", ":G<CR>") -- Opens the fugitive window (dd can be used for vertical diff, select a file in the fugitive window to exit)
-keymap.set("n", "<leader>do", ":DiffviewOpen<CR>")
-keymap.set("n", "<leader>dm", ":DiffviewOpen master<CR>")
-keymap.set("n", "<leader>dc", ":DiffviewClose<CR>")
+keymap.set("n", "<leader>do", ":Unified HEAD<CR>") -- GitHub-style inline diff of uncommitted changes
+keymap.set("n", "<leader>dm", ":Unified master<CR>") -- GitHub-style inline diff against master
+keymap.set("n", "<leader>dc", ":Unified reset<CR>") -- close inline diff and file tree
 
 -- toggle undo tree
 keymap.set("n", "<leader>u", vim.cmd.UndotreeToggle)

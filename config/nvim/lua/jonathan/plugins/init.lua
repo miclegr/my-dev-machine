@@ -28,7 +28,17 @@ return {
 			vim.o.timeoutlen = 300
 		end,
 	},
-	{ "sindrets/diffview.nvim", dependencies = { "nvim-tree/nvim-web-devicons" } },
+	{
+		"axkirillov/unified.nvim",
+		opts = {
+			file_tree = {
+				enabled = true,
+				width = 30,
+			},
+			auto_refresh = true,
+			jump_to_first_hunk = true,
+		},
+	},
 	{ "christoomey/vim-tmux-navigator", lazy = false },
 	"tpope/vim-fugitive",
 	-- makes resolving merge conflicts easy ([x maps to next conflict)
