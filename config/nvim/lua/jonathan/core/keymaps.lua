@@ -72,7 +72,18 @@ keymap.set("n", "<leader>w", ":CopilotChatToggle<CR>")
 keymap.set("n", "<leader>gb", ":Git<Space>blame<CR>")
 keymap.set("n", "<leader>gg", ":G<CR>") -- Opens the fugitive window (dd can be used for vertical diff, select a file in the fugitive window to exit)
 keymap.set("n", "<leader>do", ":Unified HEAD<CR>") -- GitHub-style inline diff of uncommitted changes
-keymap.set("n", "<leader>dm", ":Unified master<CR>") -- GitHub-style inline diff against master
+keymap.set("n", "<leader>dm", function()
+	local dir = vim.fn.expand("%:p:h")
+	if dir == "" or vim.fn.isdirectory(dir) == 0 then
+		dir = vim.fn.getcwd()
+	end
+	local base = vim.fn.trim(vim.fn.system({ "git", "-C", dir, "merge-base", "master", "HEAD" }))
+	if vim.v.shell_error ~= 0 or base == "" then
+		vim.notify("No merge-base with master", vim.log.levels.ERROR)
+		return
+	end
+	vim.cmd("Unified " .. base)
+end, { desc = "Inline diff against old master (merge-base)" })
 keymap.set("n", "<leader>dc", ":Unified reset<CR>") -- close inline diff and file tree
 
 -- toggle undo tree
