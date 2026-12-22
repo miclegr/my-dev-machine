@@ -85,6 +85,12 @@ keymap.set("n", "<leader>dm", function()
 	vim.cmd("Unified " .. base)
 end, { desc = "Inline diff against old master (merge-base)" })
 keymap.set("n", "<leader>dc", ":Unified reset<CR>") -- close inline diff and file tree
+keymap.set("n", "<C-n>", function()
+	require("unified.navigation").next_hunk()
+end, { desc = "Next unified diff hunk" })
+keymap.set("n", "<C-p>", function()
+	require("unified.navigation").previous_hunk()
+end, { desc = "Previous unified diff hunk" })
 
 -- toggle undo tree
 keymap.set("n", "<leader>u", vim.cmd.UndotreeToggle)

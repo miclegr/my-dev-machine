@@ -38,6 +38,19 @@ return {
 			auto_refresh = true,
 			jump_to_first_hunk = true,
 		},
+		config = function(_, opts)
+			require("unified").setup(opts)
+			-- unified opens its own file tree; close nvim-tree if it is open.
+			vim.api.nvim_create_autocmd("User", {
+				pattern = "UnifiedBaseCommitUpdated",
+				callback = function()
+					local ok, api = pcall(require, "nvim-tree.api")
+					if ok and api.tree.is_visible() then
+						api.tree.close()
+					end
+				end,
+			})
+		end,
 	},
 	{ "christoomey/vim-tmux-navigator", lazy = false },
 	"tpope/vim-fugitive",
